@@ -1,0 +1,10 @@
+services:
+  uptime:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    cap_add:
+      - NET_RAW   # ping 监控需要
